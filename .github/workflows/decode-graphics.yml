@@ -5,6 +5,7 @@ on:
     paths:
       - "src/**"
       - ".github/workflows/decode-graphics.yml"
+  workflow_dispatch:
 
 permissions:
   contents: write
@@ -29,5 +30,6 @@ jobs:
             echo "No PNG changes"
           else
             git commit -m "Add decoded social graphics PNGs"
+            git pull --rebase origin main
             git push
           fi
